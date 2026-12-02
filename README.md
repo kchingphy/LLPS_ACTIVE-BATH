@@ -148,13 +148,17 @@ This version was modified for this LLPS workflow, including z-stack/image-sequen
 
 The template macro uses the following local image-processing layout:
 
+### Macro input layout
+
+The template macro uses the following local image-processing layout:
+
 ```text
 rootDir/
-  dateDir/
-    conditionDir/
-      fileSetDir/
+  Date/
+    subDir/
+      Fnum/
         raw_data_z/      <-- exported individual TIFF images, e.g. Z-011_035.tif
-        analyzed/        <-- optional analyzed/segmentation TIFFs
+        analyzed/        <-- output analyzed/segmentation TIFFs
       results/           <-- output droplet-stat CSV files
 ```
 
@@ -162,11 +166,13 @@ Edit these variables near the top of the macro before running:
 
 ```text
 rootDir
-dateDir
-conditionDir
-fileSetDir
+Date
+subDir
+Fnum
 ```
 
+Ensure that each directory variable ends with a path separator (`/`).
+Create the `analyzed/` and `results/` directories before running the macro.
 ### Macro behavior
 
 For each TIFF file whose name starts with `Z-`, the macro:
@@ -175,10 +181,10 @@ For each TIFF file whose name starts with `Z-`, the macro:
 - estimates the background using a duplicate image, median filtering, and `MinError dark` thresholding
 - segments droplets using median filtering, `Intermodes dark` thresholding, and watershed separation
 - measures droplet area, intensity statistics, centroid/geometry values, circularity, and related features
-- saves an analyzed TIFF image for visual QC when `saveAnalyzedImages = true`
+- saves an analyzed TIFF image for visual QC in the `analyzed/` directory
 - saves a CSV file named `<input_base>_Droplet_stats.csv`
 
-The macro assumes bright droplets on a darker background. If automatic thresholding fails or gives poor segmentation, inspect the image focus, contrast, and foreground/background separation.
+The macro assumes bright droplets on a darker background. If automatic thresholding fails or gives poor segmentation, inspect the image focus, contrast, auto-thresholding methods, and foreground/background separation.
 
 ### Connecting Fiji/ImageJ outputs to the C++ PC mode
 
