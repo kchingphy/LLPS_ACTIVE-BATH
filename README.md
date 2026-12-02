@@ -148,10 +148,6 @@ This version was modified for this LLPS workflow, including z-stack/image-sequen
 
 The template macro uses the following local image-processing layout:
 
-### Macro input layout
-
-The template macro uses the following local image-processing layout:
-
 ```text
 rootDir/
   Date/
