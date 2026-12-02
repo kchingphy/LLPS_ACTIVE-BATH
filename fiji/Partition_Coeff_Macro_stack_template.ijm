@@ -25,7 +25,7 @@
 // ----------------
 // For each input image, the macro performs background masking,
 // threshold-based droplet detection, particle analysis, and CSV export.
-// Optional analyzed images are saved for visual inspection/QC.
+// Analyzed images are saved for visual inspection/QC.
 //
 // Notes
 // -----
@@ -60,7 +60,7 @@ subDir = "Modify as needed";
 Fnum = "Modify as needed";
 inputDir = rootDir + Date + subDir + Fnum + "raw_data_z/";	///raw image data
 outputDir = rootDir + Date + subDir + "results/";	///analyzed result store as .csv
-analyzedDir = rootDir + Date + subDir + Fnum + "analyzed/";	///store dropelt detection image
+analyzedDir = rootDir + Date + subDir + Fnum + "analyzed/";	//store dropelt detection image
 ///
 list = getFileList(inputDir);
 print(list.length);
@@ -109,7 +109,7 @@ for (i = 0; i < list.length; i++) {
         run("Analyze Particles...", "size=10-Infinity circularity=0.85-1.00 show=Nothing display exclude include add exclude_holes exclude");
         
 
-        // Optionally, save analyzed image
+        // Save analyzed image for visual inspection/QC
         saveAs("Tiff", analyzedDir + replace(fileName, ".tif", "_analyzed.tif"));
         // Save analyzed results to .csv in results folder
         saveAs("Results", outputDir + replace(fileName, ".tif", "_Droplet_stats.csv"));
